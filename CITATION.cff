@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "이 저장소의 코드나 데이터를 사용할 경우 아래 정보로 인용해 주십시오. 연구 내용은 preferred-citation의 논문을 인용해 주십시오."
+title: "inoutside-30years-research-landscape: 『안과밖: 영미문학연구』의 30년 연구 지형과 동향 — 분석 코드와 파생 데이터"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Kang
+    given-names: Sujin
+    alias: 강수진
+repository-code: "https://github.com/sjkkang/inoutside-30years-research-landscape"
+url: "https://sjkkang.github.io/inoutside-30years-research-landscape/"
+keywords:
+  - BERTopic
+  - topic modeling
+  - paragraph-level topic modeling
+  - journal research trends
+  - English literature studies
+  - 안과밖
+  - 토픽 모델링
+  - 학술지 연구 동향
+preferred-citation:
+  type: article
+  title: "『안과밖: 영미문학연구』의 30년 연구 지형과 동향"
+  authors:
+    - name: "윤수진"
+    - family-names: Kang
+      given-names: Sujin
+      alias: 강수진
+  journal: "안과밖: 영미문학연구"
+  issue: "60"
+  year: 2026
+  start: 43
+  end: 94
+  languages:
+    - kor

@@ -1,0 +1,12 @@
+# 원문과 중간 산출물은 공개하지 않는다 (저작권)
+data_raw/*.pdf
+data_interim/
+data_processed/
+*.jsonl
+!data/derived/*.jsonl.gz
+bertopic_model/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.venv/

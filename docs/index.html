@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>『안과밖』 30년 연구 지형</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE: 학술 아카이브의 차분한 해설, 수치는 정확히, 문장은 짧게
+   IDEA: 학술지 한 권의 목차를 펼친 '지형도' — 944편을 문단 단위로 잘라 한 장에 겹친 바코드
+   PICTURE: 강수진 원본 다큐먼트 임베딩 맵(인터랙티브)이 첫 화면; 논문 그림은 원본 이미지
+   COLOUR and TYPE: 깊은 청록 남색 띠 #0f3550, 흰 지면, 군집 4색(검증 통과 팔레트), 강조 #ec4647 / Noto Serif KR 제목 + Noto Sans KR 본문
+   LAYOUT: 첫 화면 띠(제목·수치·바코드) → 목표 → 방법 → 토픽 → 변화 → 흐름 → 기능 → 결합 → 미수록 → 인용 */
+:root{color-scheme:light;--bg:#ffffff;--ink:#191f28;--mut:#5f6b7a;--line:#e5e8ec;--band:#1f2a37;--soft:#f6f7f9;--acc:#7a2e2a;
+--c1:#0072b2;--c2:#d55e00;--c3:#009e73;--c4:#cc79a7;--rev:#fff4d6;--revb:#e0b23a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"SUIT Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.02em;font-weight:700;font-family:"Pretendard Variable",Pretendard,"SUIT Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:18px;font-family:"Pretendard Variable",Pretendard,"SUIT Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:700}
+p{max-width:70ch;margin:.4em 0 1em}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.hero{background:#f5f1e8;color:var(--ink);border-bottom:1px solid #e2dccf}.hero h1{font-size:clamp(28px,3.8vw,44px);margin-bottom:.3em}.sub{font-size:clamp(16px,1.6vw,19px);color:#7a2e2a;margin:0 0 1em;font-weight:600}
+.hero p{color:#3b4350}.hero a{color:#7a2e2a}
+.frame{position:relative;border:1px solid #cfc6b4;padding:clamp(20px,3.2vw,44px)}
+.frame::before{content:"";position:absolute;inset:7px;border:1px solid #e3dccd;pointer-events:none}
+.kicker{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;color:#6b6252;font-weight:600;margin-bottom:18px}
+.kicker svg{width:30px;height:30px;flex:none}
+.tl{margin:8px 0 22px}.tl svg{width:100%;height:auto;display:block}.tlcap{display:flex;justify-content:space-between;font-size:12.5px;color:#6b6252;margin-top:4px}
+.cite{font-size:14px;color:#5f6b7a;margin-top:4px;line-height:1.7}.cite b{color:var(--ink);font-weight:600}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 18px}
+.figs div{font-size:14px;color:#6b6252}.figs b{display:block;font:700 clamp(26px,3vw,36px)/1.1 "Pretendard Variable",Pretendard,"SUIT Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#7a2e2a}
+.barbox{background:#fff;border-radius:6px;padding:14px;color:var(--ink)}
+.bc{position:relative;height:clamp(300px,42vh,460px)}
+.bc canvas{position:absolute;inset:0;width:100%;height:100%}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.tip{position:fixed;pointer-events:none;background:#16202b;color:#fff;font-size:13px;padding:7px 10px;border-radius:6px;max-width:320px;z-index:9;display:none;line-height:1.45}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;background:#fff}
+nav.scroll a{color:var(--mut);text-decoration:none;flex:none;font-weight:500}nav.scroll a:hover{color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:64px}
+section.band:nth-of-type(even){background:#faf8f4}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.goal b{display:block;font-size:17px;margin-bottom:2px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:18px 0}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px;flex:1 1 150px}
+.flow div b{display:block;font-size:15px}
+.flow i{font-style:normal;color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:0;padding:2px 8px;border-radius:4px;background:#f3ebe3;color:#7a2e2a;margin-left:6px;vertical-align:middle;font-family:inherit}
+.tag.new{background:#f3eee6;color:#7a5a2e}
+.review{background:var(--rev);border-left:4px solid var(--revb);padding:10px 14px;font-size:14px;margin:12px 0;max-width:80ch}
+.review b{color:#7a5600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:13px}
+td.n{text-align:right;min-width:7em;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sel{background:#eef5ff}
+tbody tr{cursor:pointer}
+.bar{height:8px;background:var(--c1);border-radius:0 4px 4px 0;margin-top:5px}
+.kw{color:var(--mut);font-size:13px}
+.plot{width:100%;height:440px}
+.ptop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:10px}
+.prow{display:grid;grid-template-columns:9.5em 1fr 3.4em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.prow .t{height:14px;border-radius:0 4px 4px 0}
+.prow .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+input,select,button{font:16px "Pretendard Variable",Pretendard,"SUIT Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:44px;padding:6px 12px;border:1px solid #c5ccd4;border-radius:6px;background:#fff;color:var(--ink)}
+input{flex:1 1 280px}
+button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c1);outline-offset:1px}
+.strip{display:flex;height:44px;border-radius:4px;overflow:hidden;gap:1px;background:#fff}
+.strip div{flex:1}
+.pinfo{font-size:14px;color:var(--mut);margin:6px 0}
+.seglist{font-size:14px;margin-top:8px}
+.nets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.net{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+.net svg{width:100%;height:auto;display:block}
+.gal img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13px;white-space:pre-wrap}
+footer{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.prow{grid-template-columns:7.5em 1fr 3em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.mapbox{background:#fff;border:1px solid #e2dccf;border-radius:4px;padding:8px;color:var(--ink)}
+.mapbox iframe,.vframe{width:100%;border:0;display:block;background:#fff}
+.mapbox iframe{height:clamp(520px,72vh,760px)}
+.seg{display:inline-flex;border:1px solid #c5ccd4;border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-radius:0;min-height:40px;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--band);color:#fff}
+.hero .seg{border-color:#cfc6b4}.hero .seg button{background:#fffdf8;color:var(--ink)}.hero .seg button[aria-pressed="true"]{background:#7a2e2a;color:#fff}
+figure{margin:0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;display:block}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.vwrap{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.vframe{height:760px}
+.note{font-size:14px;color:var(--mut)}
+.no{display:inline-block;color:#7a2e2a;font-variant-numeric:tabular-nums;margin-right:.5em}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="wrap frame">
+  <div class="kicker"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="none" stroke="#1f2a37" stroke-width="2"/><rect x="13" y="13" width="14" height="14" fill="#7a2e2a"/></svg><span>안과밖: 영미문학연구 · 학술지 연구 동향 아카이브 1996–2025</span></div>
+  <h1>『안과밖: 영미문학연구』의 30년 연구 지형과 동향</h1>
+  <p class="sub">문단 단위 BERTopic 토픽 모델링을 통한 학술지 연구 지형 분석</p>
+  <p>본 연구는 『안과밖: 영미문학연구』 창간호부터 59호(1996~2025)까지 수록된 논문 944편의 본문 전체를 서론부터 결론까지 23,520개 문단으로 분절하고, BERTopic 기반 토픽 모델링을 적용하여 학술지의 연구 지형과 그 통시적 변화를 분석하였다. 아래 지도는 각 논문의 문서 임베딩을 UMAP으로 2차원 평면에 투영한 결과로, 각 점은 개별 논문을, 색은 해당 논문의 대표 토픽을 나타낸다. 점 위에 커서를 두면 논문 제목이 표시되며, 범례 항목을 선택하여 토픽별 표시 여부를 조정할 수 있다.</p>
+  <div class="cite">관련 논문: 윤수진·강수진, 「『안과밖: 영미문학연구』의 30년 연구 지형과 동향」, 『안과밖: 영미문학연구』 60호(2026), 43–94면.<br><b>토픽 모델 설계, 분석 방법론 수립, 코드 구현 및 시각화: 강수진</b></div>
+  <div class="figs" id="figs"></div>
+  <div class="tl"><svg id="tl" viewBox="0 0 1180 70" role="img" aria-label="1호부터 59호까지 권호별 분석 대상 논문 수"></svg><div class="tlcap"><span>1호 (1996)</span><span>권호별 분석 대상 논문 수 · 초기 1~20호 · 중기 21~40호 · 후기 41~59호</span><span>59호 (2025)</span></div></div>
+  <div class="ctl"><div class="seg" role="group" aria-label="지도 선택"><button type="button" data-map="viz/viz_11_documents_map_no_outliers.html" aria-pressed="true">이상치 제외</button><button type="button" data-map="viz/viz_12_documents_map.html" aria-pressed="false">이상치 포함</button></div></div>
+  <div class="mapbox"><iframe id="mapf" title="논문 944편의 문서 임베딩 지도" src="viz/viz_11_documents_map_no_outliers.html" loading="eager"></iframe></div>
+</div></header>
+<nav class="scroll" aria-label="목차">
+  <a href="#goal">1 연구 목적</a><a href="#method">2 데이터와 방법</a><a href="#topics">3 토픽 구성</a><a href="#flow">4 논문 내부의 토픽 전개</a><a href="#change">5 통시적 변화</a><a href="#role">6 토픽 기능</a><a href="#period">7 결합과 위계</a><a href="#extra">8 부록</a><a href="#cite">데이터·인용</a>
+</nav>
+
+<section class="band" id="goal"><div class="wrap">
+  <h2><span class="no">1</span>연구 목적과 기여</h2>
+  <div class="grid2 goal">
+    <div><b>본문 전체를 분석 단위로 설정</b>제목·주제어·초록이 아닌 본문 전체를 분석 대상으로 삼아, 논문 944편을 23,520개 문단으로 분절한 뒤 토픽을 추정하였다. 이로써 한 편의 논문이 단일 주제로 환원된다는 전제를 배제하였다.</div>
+    <div><b>논문 내부의 토픽 전개 추적</b>문단의 순서를 보존함으로써 어떤 토픽이 서두를 이끌고, 어느 지점에서 다른 토픽과 교차하며, 어떠한 방식으로 결론에 이르는지를 추적할 수 있다.</div>
+    <div><b>토픽 기능의 계량적 구분</b>논의 전체를 견인하는 주도성과 서로 다른 논의를 연결하는 매개성을 구분하여, 빈번히 출현하는 배경적 토픽과 실질적인 중심 논제를 변별하였다.</div>
+    <div><b>학술지 지형·동향 연구로의 적용</b>국내 영문학 학술지 연구에서 본격적으로 시도되지 않았던 토픽 모델링 방법을 적용하여, 30년에 걸친 『안과밖』의 주제 지형과 토픽 결합 양상의 변화를 재구성하였다.</div>
+  </div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <h2><span class="no">2</span>데이터와 분석 방법</h2>
+  <p>편집 성격의 글(「창간사」, 「책머리에」)을 제외한 944편의 본문을 문단 단위로 분절하고, 문장 임베딩, UMAP 차원 축소, HDBSCAN 밀도 기반 군집화, 클래스 기반 TF-IDF(c-TF-IDF)를 거쳐 토픽을 도출하였다. 토픽 수는 사전에 고정하지 않았으며, 매개변수를 달리한 반복 실험을 통해 해석 가능성과 변별력이 가장 안정적으로 확보된 14개 토픽 구성을 채택하였다.</p>
+  <div class="flow">
+    <div><b>분석 대상</b><i>1~59호 논문 944편 (편집 글 제외)</i></div>
+    <div><b>문단 분절</b><i>23,520개 문단</i></div>
+    <div><b>문장 임베딩</b><i id="m-emb">한국어 Sentence-Transformer</i></div>
+    <div><b>UMAP</b><i>코사인 거리, 5차원</i></div>
+    <div><b>HDBSCAN</b><i>밀도 기반 군집화</i></div>
+    <div><b>c-TF-IDF</b><i>Kiwi 명사 추출, 불용어 사전</i></div>
+    <div><b>14개 토픽</b><i>대표 키워드 검토 후 명명</i></div>
+    <div><b>분석 지표</b><i>주도성·매개성·HHI·공출현·위계 군집</i></div>
+  </div>
+</div></section>
+
+<section class="band" id="topics"><div class="wrap">
+  <h2><span class="no">3</span>토픽 구성 <span class="tag">논문 표 5</span></h2>
+  <p>문단 수는 해당 토픽에 배정된 문단의 수, 중심 주제 논문 수는 해당 토픽이 1순위인 논문의 수, 주요 주제 논문 수는 해당 토픽이 상위 3개 토픽에 포함된 논문의 수이다.</p>
+  <div class="scroll"><table class="stack" id="ttab"><thead><tr><th>토픽</th><th>위계 군집</th><th class="n">문단 수</th><th class="n">중심 주제 논문</th><th class="n">주요 주제 논문</th><th>대표 키워드</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <h2><span class="no">4</span>논문 내부의 토픽 전개 <span class="tag new">논문 미수록</span></h2>
+  <p>본 연구는 논문을 단일 주제로 환원하지 않고, 서론에서 결론에 이르는 문단의 흐름 속에서 토픽이 어떻게 배치되고 전환되는지를 살핀다. 이 절의 시각화는 논문에 수록되지 않았으며, 공개 데이터를 바탕으로 새로 작성하였다.</p>
+  
+  <h3 style="margin-top:20px">개별 논문의 토픽 전개</h3>
+  <p>제목이나 필자명으로 논문을 검색하면 해당 논문의 문단별 토픽 배정 결과를 서론에서 결론까지 순서대로 보여 준다. 처음에는 창간호(1996) 수록 논문을 표시한다. 원문은 제공하지 않으며 토픽 배정 결과만 공개한다. 색은 개별 토픽을 나타내며, 첫 화면의 문서 임베딩 지도와 같은 색을 쓴다.</p>
+  <div class="ctl"><input id="q" list="plist" placeholder="제목 또는 필자명 검색 (예: 영문학 위기론의 재검토)" aria-label="논문 검색"><datalist id="plist"></datalist><button id="rnd" type="button">임의의 논문 보기</button></div>
+  <div id="pview"></div>
+  <h3 style="margin-top:36px">토픽의 논문 내 위치 분포</h3>
+  <p>각 논문을 길이와 무관하게 10개 구간으로 등분하고, 구간별 토픽 점유율을 전체 평균 대비 배율로 나타냈다. 값이 1보다 크면(붉은색) 해당 구간에 상대적으로 집중되고, 1보다 작으면(푸른색) 상대적으로 드물게 출현함을 뜻한다.</p>
+  <div id="pos" class="plot" style="height:480px"></div>
+</div></section>
+
+<section class="band" id="change"><div class="wrap">
+  <h2><span class="no">5</span>연구 지형의 통시적 변화</h2>
+  <figure><h3>시기별 상위 토픽 <span class="tag">논문 그림 3</span></h3><img src="fig/fig03_top_topics.png" alt="1~20호, 21~40호, 41~59호 시기별 상위 5개 토픽의 평균 점유율" loading="lazy"><figcaption>시기별로 논문의 토픽 점유율을 평균하여 상위 5개 토픽을 제시하였다. 초기(1~20호)에는 ‘영문학·언어·교육’이 49.0%로 압도적 비중을 차지하고, 중기(21~40호)에는 특정 토픽의 우세가 뚜렷하지 않으며, 후기(41~59호)에는 ‘영화·미디어·기억’(15.0%)과 ‘동물·자연·인공’(14.2%)이 상위를 차지한다.</figcaption></figure>
+  <figure style="margin-top:36px"><h3>토픽 생애주기 <span class="tag">논문 그림 4</span></h3>
+  <div class="ctl"><div class="seg" role="group" aria-label="그림 4 표시 방식"><button type="button" data-sw="lc" data-v="html" aria-pressed="true">인터랙티브</button><button type="button" data-sw="lc" data-v="img" aria-pressed="false">논문 수록 그림</button></div></div>
+  <div data-pane="lc" data-v="html"><div class="vwrap" style="padding:8px 6px 2px"><div id="lcplot" style="width:100%;height:640px" role="img" aria-label="14개 토픽의 권호별 점유율 히트맵과 최고점"></div></div></div>
+  <div data-pane="lc" data-v="img" hidden><img src="fig/fig04_lifecycle.png" alt="논문 그림 4: 14개 토픽의 1~59호 점유율 히트맵과 토픽별 최고점" loading="lazy"></div>
+  <figcaption>권호별 토픽 점유율(권호 내 논문별 정규화 토픽 가중치의 합에서 해당 토픽이 차지하는 비율)을 색의 농도로 나타냈다. 주황색 마름모는 각 토픽의 점유율이 최고점에 이른 권호이며, 점선은 초기·중기·후기의 경계(20호, 40호)이다. 셀 위에 커서를 두면 점유율과 출현·정점·소멸 권호가 표시된다.</figcaption></figure>
+  <figure style="margin-top:36px"><h3>시기별 토픽 집중도와 논문 내부 구성의 변화 <span class="tag">논문 그림 5</span></h3><img src="fig/fig05_concentration.png" alt="(A) 권호별 토픽 집중도, (B) 상위 1개 토픽 집중도와 상위 3개 토픽 다양성의 추이" loading="lazy"><figcaption>(A)는 권호별 토픽 집중도를, (B)는 논문 내부의 상위 1개 토픽 집중도와 상위 3개 토픽 다양성의 추이를 나타낸다. 음영으로 표시한 15~18호와 41~44호 구간에서 구조적 전환이 관찰된다.</figcaption></figure>
+</div></section>
+
+<section class="band" id="role"><div class="wrap">
+  <h2><span class="no">6</span>토픽 기능 지도: 주도성과 매개성 <span class="tag">논문 그림 6</span></h2>
+  <p>세로축의 주도성은 해당 토픽이 1순위인 논문 가운데 서두와 결미를 모두 그 토픽이 차지하는 논문의 비율이며, 가로축의 매개성은 2·3순위 출현 횟수를 1순위 출현 횟수로 나눈 값이다. 원의 크기는 논문 수를, 색은 개별 토픽을 나타내며, 첫 화면의 문서 임베딩 지도와 같은 색을 쓴다.</p>
+  <figure><img src="fig/fig06_function_map.png" alt="14개 토픽의 주도성과 매개성 산점도, 위계 군집별 색 구분" loading="lazy"></figure>
+</div></section>
+
+<section class="band" id="period"><div class="wrap">
+  <h2><span class="no">7</span>시기별 토픽 결합 구조와 위계</h2>
+  <p>각 시기에 대해 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크, 그리고 같은 시기의 토픽 위계 덴드로그램을 제시한다.</p>
+  <div class="ctl"><div class="seg" role="group" aria-label="시기 선택"><button type="button" data-sw="per" data-v="1" aria-pressed="true">초기(1~20호)</button><button type="button" data-sw="per" data-v="2" aria-pressed="false">중기(21~40호)</button><button type="button" data-sw="per" data-v="3" aria-pressed="false">후기(41~59호)</button></div></div>
+  <div data-pane="per" data-v="1"><figure><img src="fig/netn1.jpg" alt="초기 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크" loading="lazy"><figcaption>논문 그림 7. 초기(1~20호) 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크</figcaption></figure><figure style="margin-top:20px"><img src="fig/hier1.png" alt="초기 토픽 위계 덴드로그램" loading="lazy"><figcaption>논문 그림 8. 초기(1~20호) 토픽 위계 덴드로그램</figcaption></figure></div>
+  <div data-pane="per" data-v="2" hidden><figure><img src="fig/netn2.jpg" alt="중기 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크" loading="lazy"><figcaption>논문 그림 9. 중기(21~40호) 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크</figcaption></figure><figure style="margin-top:20px"><img src="fig/hier2.png" alt="중기 토픽 위계 덴드로그램" loading="lazy"><figcaption>논문 그림 10. 중기(21~40호) 토픽 위계 덴드로그램</figcaption></figure></div>
+  <div data-pane="per" data-v="3" hidden><figure><img src="fig/netn3.jpg" alt="후기 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크" loading="lazy"><figcaption>논문 그림 12. 후기(41~59호) 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크</figcaption></figure><figure style="margin-top:20px"><img src="fig/hier3.png" alt="후기 토픽 위계 덴드로그램" loading="lazy"><figcaption>논문 그림 13. 후기(41~59호) 토픽 위계 덴드로그램</figcaption></figure></div>
+  <figure style="margin-top:36px"><h3>주요 토픽 조합의 시기별 결합 빈도 변화 <span class="tag">논문 그림 11</span></h3><img src="fig/fig11_pair_change.png" alt="주요 토픽 조합 다섯 개의 시기별 결합 빈도" loading="lazy"></figure>
+</div></section>
+
+<section class="band" id="extra"><div class="wrap">
+  <h2><span class="no">8</span>부록: 인터랙티브 시각화 <span class="tag new">논문 미수록</span></h2>
+  <p>분석 과정에서 제작한 인터랙티브 시각화를 함께 공개한다. 목록에서 항목을 선택하면 아래에 표시되며, 확대·축소, 범례를 통한 표시 전환, 커서를 통한 수치 확인이 가능하다.</p>
+  <div class="ctl"><select id="vsel" aria-label="시각화 선택"></select><a id="vopen" href="#" target="_blank" rel="noopener">새 창에서 열기</a></div>
+  <p id="vdesc" class="note"></p>
+  <div class="vwrap"><iframe id="vfr" class="vframe" title="인터랙티브 시각화"></iframe></div>
+  <figure style="margin-top:36px"><h3>전체 기간 토픽 위계 덴드로그램</h3><img src="fig/hier_overall.png" alt="전체 기간 944편 기준 14개 토픽의 위계 덴드로그램" loading="lazy"><figcaption>논문에는 시기별 덴드로그램(그림 8·10·13)만 수록하였다. 이 그림은 전체 기간(944편)을 대상으로 한 위계 군집 결과이다.</figcaption></figure>
+</div></section>
+
+<section class="band" id="cite"><div class="wrap">
+  <h2>데이터·코드·인용</h2>
+  <p>이 저장소는 저작권 보호 대상인 논문 원문과 문단 텍스트를 포함하지 않는다. 공개 범위는 서지 메타데이터, 문단별 토픽 배정 결과(문단 번호와 토픽 번호), 논문별 토픽 분포, 토픽 키워드, 지표 산출 결과, 분석 코드에 한정된다.</p>
+  <div class="grid2">
+    <div><h3>관련 논문</h3><pre>윤수진·강수진. 「『안과밖: 영미문학연구』의 30년 연구 지형과 동향」. 『안과밖: 영미문학연구』 60 (2026): 43–94.</pre></div>
+    <div><h3>데이터·코드</h3><pre>강수진. inoutside-30years-research-landscape (v1.0.0). Zenodo, 2026. DOI: 발급 예정
+GitHub: github.com/sjkkang/inoutside-30years-research-landscape</pre></div>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap">코드는 MIT, 파생 데이터와 그림은 CC BY 4.0 라이선스로 공개할 예정이다. 모든 수치는 최종 분석 데이터셋(논문 944편, 문단 23,520개, 토픽 14개)에서 산출하였다.</div></footer>
+<div class="tip" id="tip"></div>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+{
+const CC={1:"#0072b2",2:"#d55e00",3:"#009e73",4:"#cc79a7"};
+const CN={1:"군집 1",2:"군집 2",3:"군집 3",4:"군집 4"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tip=document.getElementById("tip");
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display="block";const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"};
+const hideTip=()=>tip.style.display="none";
+const font={family:"Pretendard Variable, Pretendard, Noto Sans KR, sans-serif",size:13,color:"#16202b"};
+const cfg={displayModeBar:false,responsive:true};
+let S,P,T={};
+Promise.all([fetch("data/summary.json").then(r=>r.json()),fetch("data/papers.json").then(r=>r.json())]).then(([s,p])=>{S=s;P=p;S.topics.forEach(t=>T[t.id]=t);init()}).catch(e=>{document.getElementById("figs").textContent="데이터를 불러오지 못하였다: "+e});
+const col=id=>CC[T[id].cluster];
+// 토픽별 색: 문서 임베딩 지도(원본)와 동일
+const TC={1:"#1f77b4",2:"#ff6361",3:"#ff7f0e",4:"#58508d",5:"#2ca02c",6:"#bc5090",7:"#d62728",8:"#003f5c",9:"#bcbd22",10:"#9467bd",11:"#17becf",12:"#8c564b",13:"#ffa600",14:"#7f7f7f"};
+const tcol=id=>TC[id];
+function init(){
+  const fg=[["944","편 논문"],["23,520","개 문단"],["14","개 토픽"],["59","개 호 (1996–2025)"]];
+  document.getElementById("figs").innerHTML=fg.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join("");
+  const mem={};S.order.forEach(id=>{(mem[T[id].cluster]=mem[T[id].cluster]||[]).push(T[id].label)});
+
+  timeline();table();pos();explorer();fetch("data/lifecycle.json").then(r=>r.json()).then(lifecycle);
+}
+
+function lifecycle(L){
+  const n=59,x=[...Array(n)].map((_,i)=>i+1);
+  const z=L.z.map((r,k)=>r.map((v,i)=>{const m=L.meta[k];return v==null?((i+1>=m.birth&&i+1<=m.death)?0:null):v}));
+  const cd=L.z.map((r,k)=>r.map((v,i)=>{const m=L.meta[k];return [L.issue_year[i+1]||L.issue_year[String(i+1)]||"",m.birth,m.peak,m.death,v==null?"0.5% 미만":(v*100).toFixed(1)+"%"]}));
+  const cs=[[0,"#f1f5f9"],[.02,"#dbe7f3"],[.06,"#a9c8e6"],[.12,"#6fa0d2"],[.2,"#3f78b8"],[.35,"#235596"],[.6,"#143a6b"],[1,"#0a2240"]];
+  const pk={x:L.meta.map(m=>m.peak),y:L.order,type:"scatter",mode:"markers",name:"최고점",marker:{symbol:"diamond",size:12,color:"#e07b39",line:{color:"#ffffff",width:1.5}},
+    customdata:L.meta.map(m=>[m.peak,(m.max*100).toFixed(1)]),hovertemplate:"<b>%{y}</b><br>최고점: %{customdata[0]}호 (%{customdata[1]}%)<extra></extra>"};
+  Plotly.newPlot("lcplot",[{type:"heatmap",x,y:L.order,z,customdata:cd,colorscale:cs,zmin:0,zmax:.8,xgap:1.5,ygap:3,hoverongaps:false,
+    hovertemplate:"<b>%{y}</b><br>%{x}호 (%{customdata[0]}) · 점유율 %{customdata[4]}<br>출현 %{customdata[1]}호 · 정점 %{customdata[2]}호 · 소멸 %{customdata[3]}호<extra></extra>",
+    colorbar:{title:{text:"점유율",side:"right",font:{size:13}},tickformat:".0%",tickvals:[0,.2,.4,.6,.8],thickness:10,len:.6,y:.5,outlinewidth:0,tickfont:{size:12}}},pk],
+    {font:{...font,size:14},margin:{l:160,r:10,t:26,b:56},plot_bgcolor:"#ffffff",paper_bgcolor:"rgba(0,0,0,0)",showlegend:false,
+     xaxis:{title:{text:"권호",font:{size:14}},tickvals:[1,5,10,15,20,25,30,35,40,45,50,55,59],range:[.5,59.5],showgrid:false,zeroline:false,tickfont:{size:13}},
+     yaxis:{type:"category",categoryorder:"array",categoryarray:L.order,tickfont:{size:14},showgrid:false,ticksuffix:"  "},
+     shapes:[20.5,40.5].map(v=>({type:"line",x0:v,x1:v,yref:"paper",y0:0,y1:1,line:{color:"#191f28",width:1.2,dash:"dot"}})),
+     annotations:[[10.5,"초기"],[30.5,"중기"],[50,"후기"]].map(([xx,t])=>({x:xx,y:1.0,yref:"paper",yanchor:"bottom",text:t,showarrow:false,font:{size:13,color:"#5f6b7a"}})),
+     hoverlabel:{font:{family:font.family,size:13}}},{...cfg,displayModeBar:false});
+}
+
+function timeline(){
+  const n=S.issue_n,W=1180,H=70,bw=W/59,mx=Math.max(...Object.values(n)),cols=["#c9b99c","#a8774f","#7a2e2a"];
+  document.getElementById("tl").innerHTML=Object.keys(n).map(Number).sort((a,b)=>a-b).map(i=>{const v=n[i],h=v/mx*(H-8),c=cols[i<=20?0:i<=40?1:2];
+    return `<rect x="${((i-1)*bw+1).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${h.toFixed(1)}" fill="${c}"><title>${i}호(${S.issue_year[i]||""}): ${v}편</title></rect>`}).join("");
+}
+function table(){
+  const mx=Math.max(...S.topics.map(t=>t.chunks));
+  const tb=document.querySelector("#ttab tbody");
+  tb.innerHTML=S.topics.map(t=>`<tr><td><b>${esc(t.label)}</b></td><td><i class="dot" style="background:${CC[t.cluster]}"></i> ${t.cluster}</td><td class="n">${t.chunks.toLocaleString()}<div class="bar" style="width:${(t.chunks/mx*100).toFixed(1)}%"></div></td><td class="n">${t.top1}</td><td class="n">${t.major}</td><td class="kw">${esc(t.kw.slice(0,12).join(", "))}</td></tr>`).join("");
+}
+function pos(){
+  const ord=S.order.slice().reverse();
+  const z=ord.map(i=>{const r=S.pos[i-1],m=r.reduce((a,b)=>a+b,0)/10;return r.map(v=>v/m)});
+  const x=["0–10%","10–20%","20–30%","30–40%","40–50%","50–60%","60–70%","70–80%","80–90%","90–100%"];
+  Plotly.newPlot("pos",[{type:"heatmap",x,y:ord.map(i=>T[i].label),z,zmid:1,zmin:.5,zmax:1.5,xgap:2,ygap:2,
+    colorscale:[[0,"#1757ac"],[.25,"#84b9f3"],[.5,"#efefef"],[.75,"#f59a9b"],[1,"#c62828"]],
+    hovertemplate:"%{y}<br>글의 %{x} 구간: 평균 대비 %{z:.2f}배<extra></extra>",colorbar:{title:{text:"배율",side:"right"},thickness:12}}],
+    {font,margin:{l:150,r:20,t:10,b:60},xaxis:{title:"글 안의 상대 위치 (서론 → 결론)"},paper_bgcolor:"rgba(0,0,0,0)"},cfg);
+}
+function explorer(){
+  const dl=document.getElementById("plist");
+  dl.innerHTML=P.map(p=>`<option value="${esc(p.t)} — ${esc(p.a||"")} (${p.i}호)">`).join("");
+  const q=document.getElementById("q");
+  q.addEventListener("change",()=>{const v=q.value;const p=P.find(p=>`${p.t} — ${p.a||""} (${p.i}호)`===v)||P.find(p=>p.t.includes(v)||(p.a||"").includes(v));if(p)showPaper(p)});
+  document.getElementById("rnd").addEventListener("click",()=>showPaper(P[Math.floor(Math.random()*P.length)]));
+  showPaper(P.find(p=>p.id==="i1_n010")||P.find(p=>p.i===1)||P[0]);
+}
+function showPaper(p,jump){
+  const segs=[];p.s.forEach((t,k)=>{const l=segs[segs.length-1];if(l&&l.t===t)l.n++;else segs.push({t,n:1,s:k+1})});
+  document.getElementById("pview").innerHTML=`<h3>${esc(p.t)}</h3><div class="pinfo">${esc(p.a||"")} · ${p.i}호(${p.y}) · ${esc(p.c)} · 문단 ${p.s.length}개</div>
+   <div class="strip">${p.s.map((t,k)=>`<div style="background:${tcol(t)}" title="${k+1}번째 문단: ${esc(T[t].label)}"></div>`).join("")}</div>
+   <div class="axis"><span>서론</span><span>결론</span></div>
+   <div class="legend">${[...new Set(p.s)].map(t=>[t,p.s.filter(x=>x===t).length]).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<span><i class="dot" style="background:${tcol(t)}"></i>${esc(T[t].label)} (${n}개 문단)</span>`).join("")}</div>
+   <div class="seglist"><b>상위 토픽:</b> ${p.top.map((t,i)=>t?`${esc(T[t].label)} (${(p.p[i]*100).toFixed(0)}%)`:"").filter(Boolean).join(" · ")}</div>
+   <div class="seglist"><b>전개:</b> ${segs.map(g=>`<span style="white-space:nowrap"><i class="dot" style="background:${tcol(g.t)}"></i> ${esc(T[g.t].label)} ${g.n>1?`(${g.s}–${g.s+g.n-1})`:`(${g.s})`}</span>`).join(" → ")}</div>`;
+  
+}
+// UI: toggles, map switch, gallery (do not depend on data)
+document.querySelectorAll("[data-map]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-map]").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("mapf").src=b.dataset.map}));
+document.querySelectorAll("[data-sw]").forEach(b=>b.addEventListener("click",()=>{const g=b.dataset.sw;document.querySelectorAll(`[data-sw="${g}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(`[data-pane="${g}"]`).forEach(p=>{p.hidden=p.dataset.v!==b.dataset.v;if(!p.hidden)p.querySelectorAll("iframe[data-src]").forEach(f=>{if(!f.src)f.src=f.dataset.src})})}));
+const V=[
+["viz/viz_12_documents_map.html","문서 임베딩 지도(이상치 포함)","첫 화면의 지도와 동일한 임베딩 공간에 HDBSCAN이 이상치로 분류한 논문까지 포함하여 표시하였다."],
+["viz/viz_custom_07_topic_trajectory_clustering.html","토픽 이동 유형 군집화","토픽별 권호 단위 점유율 궤적을 표준화한 뒤 KMeans로 네 개의 유형으로 군집화하였다."],
+["viz/viz_custom_06b_2_topic_cooccurrence_change_network_spring.html","토픽 공존 네트워크 변화 (spring 배치)","시기별로 논문 상위 3개 토픽 간 동시 출현 빈도가 높은 연결 40개를 표시하였다."],
+["viz/viz_custom_06b_1_topic_cooccurrence_change_network_circle.html","토픽 공존 네트워크 변화 (원형 배치)","동일한 자료를 원형 배치로 나타내어 시기 간 비교가 용이하도록 하였다."],
+["viz/viz_custom_06b_3_topic_cooccurrence_change_network_forceatlas2.html","토픽 공존 네트워크 변화 (ForceAtlas2 배치)","동일한 자료를 ForceAtlas2 알고리즘으로 배치하였다."],
+["viz/viz_custom_06a_topic_cooccurrence_change_heatmap.html","토픽 공존 변화 히트맵","토픽 쌍의 동시 출현 빈도와 그 시기 간 변화를 히트맵으로 나타내었다."],
+["viz/viz_custom_05_paper_diversity_concentration_trends.html","논문별 토픽 다양성과 집중도 추세","논문 내부 토픽 분포의 정규화 엔트로피, 최대 점유율, 허핀달 지수의 권호별 평균이다."],
+["viz/viz_custom_02_a-2_rising_topics_issuebins.html","부상·쇠퇴 토픽 (권호 구간별)","권호 구간별로 점유율이 크게 상승하거나 하락한 토픽을 제시한다."],
+["viz/viz_custom_02_b-2_role_trends_issuebins.html","꼭지별 토픽 점유율 추세","특집·기획·쟁점·동향 등 꼭지별 토픽 점유율의 추이를 나타낸다."],
+["viz/viz_custom_04_section_topic_abs_stacked_bar.html","꼭지별 토픽 구성","꼭지별 토픽 구성을 누적 막대그래프로 비교한다."],
+["viz/viz_06_a_topic_lifecycle_timeline.html","토픽 생애주기 타임라인","토픽별 출현·정점·소멸 시점을 연도 축 위에 표시하였다."],
+["viz/viz_06_b_topic_lifecycle_violin.html","토픽 생애주기 (점유율 폭)","선의 폭으로 점유율을 표현한 토픽 생애주기 그림이다."],
+["viz/viz_09_corner_topic_flow_sankey.html","꼭지 → 토픽 흐름 (생키)","꼭지에서 토픽으로 이어지는 비중을 생키 다이어그램으로 나타내었다."],
+["viz/viz_10_corner_leadlag_between_corners.html","꼭지 간 토픽 확산 선후 관계","한 꼭지에서 먼저 출현한 토픽이 다른 꼭지에 출현하기까지의 평균 시차이다."],
+["viz/viz_01_keywords_barchart.html","토픽별 대표 키워드","토픽별 c-TF-IDF 상위 키워드와 그 가중치이다."]];
+const vs=document.getElementById("vsel"),vf=document.getElementById("vfr"),vo=document.getElementById("vopen"),vd=document.getElementById("vdesc");
+vs.innerHTML=V.map((v,i)=>`<option value="${i}">${v[1]}</option>`).join("");
+const pickV=i=>{const v=V[i];vf.src=v[0];vo.href=v[0];vd.textContent=v[2]};
+vs.addEventListener("change",()=>pickV(+vs.value));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pickV(0);o.disconnect()}},{rootMargin:"400px"}).observe(vf);
+}
+</script>
+</body>
+</html>
