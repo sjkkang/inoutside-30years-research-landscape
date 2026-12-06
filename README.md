@@ -25,8 +25,8 @@
 |---|---|
 | 분석 대상 | 1–59호 논문 944편 (「창간사」, 「책머리에」 등 편집 글 제외) |
 | 문단 분절 | 23,520개 문단 (`src/02_prepare_chunks.py`) |
-| 문장 임베딩 | 한국어 Sentence-Transformer (`src/03_b_sub_topic_modeling.py`) |
-| 차원 축소 | UMAP, 코사인 거리, 5차원 |
+| 문장 임베딩 | Sentence-BERT 계열 다국어 임베딩 모델 `dragonkue/multilingual-e5-small-ko` (384차원; `src/03_b_sub_topic_modeling.py`) |
+| 차원 축소 | UMAP, 코사인 거리, 5차원, `random_state=42` |
 | 군집화 | HDBSCAN (밀도 기반 군집화) |
 | 토픽 표현 | c-TF-IDF, Kiwi 명사 추출, 불용어 사전(`stopwords/`) |
 | 토픽 | 14개, 대표 키워드 검토 후 명명 |
