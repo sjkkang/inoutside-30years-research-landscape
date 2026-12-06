@@ -75,6 +75,7 @@ button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visi
 .strip{display:flex;height:44px;border-radius:4px;overflow:hidden;gap:1px;background:#fff}
 .strip div{flex:1}
 .pinfo{font-size:14px;color:var(--mut);margin:6px 0}
+#qres{margin:10px 0 4px}#qres .qh{font-size:13px;color:var(--mut);margin-bottom:6px}#qres ul{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;border:1px solid var(--line,#e4ddd0);border-radius:8px;background:#fff}#qres li button,.same button{all:unset;cursor:pointer}#qres li button{display:block;width:100%;box-sizing:border-box;padding:8px 12px;font-size:14px;border-bottom:1px solid #f0ebe2}#qres li button:hover,#qres li button:focus-visible,#qres li button[aria-current="true"]{background:#f5f1e8}#qres li small,.same small{color:var(--mut)}.same{font-size:14px;margin-top:10px}.same button{color:#7a2e2a;text-decoration:underline;text-underline-offset:2px}
 .seglist{font-size:14px;margin-top:8px}
 .nets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
 .net{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
@@ -155,6 +156,7 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
   <h3 style="margin-top:20px">개별 논문의 토픽 전개</h3>
   <p>제목이나 필자명으로 논문을 검색하면 해당 논문의 문단별 토픽 배정 결과를 서론에서 결론까지 순서대로 보여 준다. 처음에는 창간호(1996) 수록 논문을 표시한다. 원문은 제공하지 않으며 토픽 배정 결과만 공개한다. 색은 개별 토픽을 나타내며, 첫 화면의 문서 임베딩 지도와 같은 색을 쓴다.</p>
   <div class="ctl"><input id="q" list="plist" placeholder="제목 또는 필자명 검색 (예: 영문학 위기론의 재검토)" aria-label="논문 검색"><datalist id="plist"></datalist><button id="rnd" type="button">임의의 논문 보기</button></div>
+  <div id="qres" aria-live="polite"></div>
   <div id="pview"></div>
   <h3 style="margin-top:36px">토픽의 논문 내 위치 분포</h3>
   <p>각 논문을 길이와 무관하게 10개 구간으로 등분하고, 구간별 토픽 점유율을 전체 평균 대비 배율로 나타냈다. 값이 1보다 크면(붉은색) 해당 구간에 상대적으로 집중되고, 1보다 작으면(푸른색) 상대적으로 드물게 출현함을 뜻한다.</p>
@@ -274,18 +276,33 @@ function explorer(){
   const dl=document.getElementById("plist");
   dl.innerHTML=P.map(p=>`<option value="${esc(p.t)} — ${esc(p.a||"")} (${p.i}호)">`).join("");
   const q=document.getElementById("q");
-  q.addEventListener("change",()=>{const v=q.value;const p=P.find(p=>`${p.t} — ${p.a||""} (${p.i}호)`===v)||P.find(p=>p.t.includes(v)||(p.a||"").includes(v));if(p)showPaper(p)});
+  const qr=document.getElementById("qres");let tm;
+  const lab=p=>`${p.t} — ${p.a||""} (${p.i}호)`;
+  let last="";
+  const run=()=>{const v=q.value.trim();if(v===last)return;last=v;if(!v){qr.innerHTML="";return}
+    const ex=P.find(p=>lab(p)===v);if(ex){qr.innerHTML="";showPaper(ex);return}
+    const m=P.filter(p=>p.t.includes(v)||(p.a||"").includes(v)).sort((a,b)=>a.i-b.i);
+    if(!m.length){qr.innerHTML=`<div class="qh">검색 결과가 없다.</div>`;return}
+    if(m.length===1){qr.innerHTML="";showPaper(m[0]);return}
+    qr.innerHTML=`<div class="qh">검색 결과 ${m.length}편 (권호순). 필자명이 같은 경우 동명이인일 수 있으므로 권호와 꼭지를 함께 확인할 것.</div><ul>${m.map(p=>`<li><button type="button" data-id="${p.id}">${esc(p.t)} <small>· ${esc(p.a||"필자 미상")} · ${p.i}호(${p.y}) · ${esc(p.c)}</small></button></li>`).join("")}</ul>`;
+    showPaper(m[0]);};
+  qr.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)showPaper(P.find(p=>p.id===b.dataset.id))});
+  q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(run,250)});
+  q.addEventListener("change",run);
   document.getElementById("rnd").addEventListener("click",()=>showPaper(P[Math.floor(Math.random()*P.length)]));
   showPaper(P.find(p=>p.id==="i1_n010")||P.find(p=>p.i===1)||P[0]);
 }
 function showPaper(p,jump){
+  document.querySelectorAll("#qres button[data-id]").forEach(b=>b.setAttribute("aria-current",b.dataset.id===p.id));
+  const same=p.a?P.filter(x=>x.a===p.a&&x.id!==p.id).sort((a,b)=>a.i-b.i):[];
   const segs=[];p.s.forEach((t,k)=>{const l=segs[segs.length-1];if(l&&l.t===t)l.n++;else segs.push({t,n:1,s:k+1})});
   document.getElementById("pview").innerHTML=`<h3>${esc(p.t)}</h3><div class="pinfo">${esc(p.a||"")} · ${p.i}호(${p.y}) · ${esc(p.c)} · 문단 ${p.s.length}개</div>
    <div class="strip">${p.s.map((t,k)=>`<div style="background:${tcol(t)}" title="${k+1}번째 문단: ${esc(T[t].label)}"></div>`).join("")}</div>
    <div class="axis"><span>서론</span><span>결론</span></div>
    <div class="legend">${[...new Set(p.s)].map(t=>[t,p.s.filter(x=>x===t).length]).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<span><i class="dot" style="background:${tcol(t)}"></i>${esc(T[t].label)} (${n}개 문단)</span>`).join("")}</div>
    <div class="seglist"><b>상위 토픽:</b> ${p.top.map((t,i)=>t?`${esc(T[t].label)} (${(p.p[i]*100).toFixed(0)}%)`:"").filter(Boolean).join(" · ")}</div>
-   <div class="seglist"><b>전개:</b> ${segs.map(g=>`<span style="white-space:nowrap"><i class="dot" style="background:${tcol(g.t)}"></i> ${esc(T[g.t].label)} ${g.n>1?`(${g.s}–${g.s+g.n-1})`:`(${g.s})`}</span>`).join(" → ")}</div>`;
+   <div class="seglist"><b>전개:</b> ${segs.map(g=>`<span style="white-space:nowrap"><i class="dot" style="background:${tcol(g.t)}"></i> ${esc(T[g.t].label)} ${g.n>1?`(${g.s}–${g.s+g.n-1})`:`(${g.s})`}</span>`).join(" → ")}</div>${same.length?`<div class="same"><b>같은 필자명의 다른 논문 ${same.length}편:</b> ${same.map(x=>`<button type="button" data-id="${x.id}">${esc(x.t)}</button> <small>(${x.i}호)</small>`).join(" · ")}</div>`:""}`;
+  document.querySelectorAll("#pview .same button").forEach(b=>b.addEventListener("click",()=>showPaper(P.find(x=>x.id===b.dataset.id))));
   
 }
 // UI: toggles, map switch, gallery (do not depend on data)
