@@ -123,7 +123,7 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
     <div><b>본문 전체를 분석 단위로 설정</b>제목·주제어·초록이 아닌 본문 전체를 분석 대상으로 삼아, 논문 944편을 23,520개 문단으로 분절한 뒤 토픽을 추정하였다. 이로써 한 편의 논문이 단일 주제로 환원된다는 전제를 배제하였다.</div>
     <div><b>논문 내부의 토픽 전개 추적</b>문단의 순서를 보존함으로써 어떤 토픽이 서두를 이끌고, 어느 지점에서 다른 토픽과 교차하며, 어떠한 방식으로 결론에 이르는지를 추적할 수 있다.</div>
     <div><b>토픽 기능의 계량적 구분</b>논의 전체를 견인하는 주도성과 서로 다른 논의를 연결하는 매개성을 구분하여, 빈번히 출현하는 배경적 토픽과 실질적인 중심 논제를 변별하였다.</div>
-    <div><b>학술지 지형·동향 연구로의 적용</b>국내 영문학 학술지 연구에서 본격적으로 시도되지 않았던 토픽 모델링 방법을 적용하여, 30년에 걸친 『안과밖』의 주제 지형과 토픽 결합 양상의 변화를 재구성하였다.</div>
+    <div><b>학술지 지형·동향 연구로의 적용</b>창간 이후 『안과밖』이 축적해 온 논의 전체를 통시적·구조적으로 검토하거나 계량적으로 분석한 작업이 아직 본격적으로 이루어지지 않았다는 문제의식에서 출발하여, 토픽 모델링으로 30년에 걸친 주제 지형과 토픽 결합 양상의 변화를 재구성하였다.</div>
   </div>
 </div></section>
 
@@ -144,8 +144,8 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 
 <section class="band" id="topics"><div class="wrap">
   <h2><span class="no">3</span>토픽 구성 <span class="tag">논문 표 5</span></h2>
-  <p>문단 수는 해당 토픽에 배정된 문단의 수, 중심 주제 논문 수는 해당 토픽이 1순위인 논문의 수, 주요 주제 논문 수는 해당 토픽이 상위 3개 토픽에 포함된 논문의 수이다.</p>
-  <div class="scroll"><table class="stack" id="ttab"><thead><tr><th>토픽</th><th>위계 군집</th><th class="n">문단 수</th><th class="n">중심 주제 논문</th><th class="n">주요 주제 논문</th><th>대표 키워드</th></tr></thead><tbody></tbody></table></div>
+  <p>청크 수는 해당 토픽에 배정된 문단(청크)의 총수로, 14개 토픽의 합은 전체 청크 수 23,520과 일치한다. 주요 주제 논문 수는 해당 토픽이 상위 토픽으로 나타난 논문의 수로, 한 편의 글이 여러 토픽에 중복 집계되므로 합계는 944편을 초과한다.</p>
+  <div class="scroll"><table class="stack" id="ttab"><thead><tr><th>토픽</th><th>위계 군집</th><th class="n">청크 수</th><th class="n">주요 주제 논문 수</th><th>대표 키워드</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band" id="flow"><div class="wrap">
@@ -174,7 +174,7 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 
 <section class="band" id="role"><div class="wrap">
   <h2><span class="no">6</span>토픽 기능 지도: 주도성과 매개성 <span class="tag">논문 그림 6</span></h2>
-  <p>세로축의 주도성은 해당 토픽이 1순위인 논문 가운데 서두와 결미를 모두 그 토픽이 차지하는 논문의 비율이며, 가로축의 매개성은 2·3순위 출현 횟수를 1순위 출현 횟수로 나눈 값이다. 원의 크기는 논문 수를, 색은 개별 토픽을 나타내며, 첫 화면의 문서 임베딩 지도와 같은 색을 쓴다.</p>
+  <p>세로축의 주도성은 해당 토픽이 1순위인 논문 가운데 서두와 결미를 모두 그 토픽이 차지하는 논문의 비율이며, 가로축의 매개성은 2·3순위 출현 횟수를 1순위 출현 횟수로 나눈 값이다. 원의 크기는 전체 논문에서의 총 호출 빈도에 비례하고, 라벨 옆 괄호 안의 수치는 주도성 비율이며, 색은 위계 군집을 나타낸다.</p>
   <figure><img src="fig/fig06_function_map.png" alt="14개 토픽의 주도성과 매개성 산점도, 위계 군집별 색 구분" loading="lazy"></figure>
 </div></section>
 
@@ -259,7 +259,7 @@ function timeline(){
 function table(){
   const mx=Math.max(...S.topics.map(t=>t.chunks));
   const tb=document.querySelector("#ttab tbody");
-  tb.innerHTML=S.topics.map(t=>`<tr><td><b>${esc(t.label)}</b></td><td><i class="dot" style="background:${CC[t.cluster]}"></i> ${t.cluster}</td><td class="n">${t.chunks.toLocaleString()}<div class="bar" style="width:${(t.chunks/mx*100).toFixed(1)}%"></div></td><td class="n">${t.top1}</td><td class="n">${t.major}</td><td class="kw">${esc(t.kw.slice(0,12).join(", "))}</td></tr>`).join("");
+  tb.innerHTML=S.topics.map(t=>`<tr><td><b>${esc(t.label)}</b></td><td><i class="dot" style="background:${CC[t.cluster]}"></i> ${t.cluster}</td><td class="n">${t.chunks.toLocaleString()}<div class="bar" style="width:${(t.chunks/mx*100).toFixed(1)}%"></div></td><td class="n">${t.major}</td><td class="kw">${esc(t.kw.slice(0,12).join(", "))}</td></tr>`).join("");
 }
 function pos(){
   const ord=S.order.slice().reverse();
