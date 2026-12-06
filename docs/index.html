@@ -170,7 +170,7 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
   <div class="ctl"><div class="seg" role="group" aria-label="그림 4 표시 방식"><button type="button" data-sw="lc" data-v="html" aria-pressed="true">인터랙티브</button><button type="button" data-sw="lc" data-v="img" aria-pressed="false">논문 수록 그림</button></div></div>
   <div data-pane="lc" data-v="html"><div class="vwrap" style="padding:8px 6px 2px"><div id="lcplot" style="width:100%;height:640px" role="img" aria-label="14개 토픽의 권호별 점유율 히트맵과 최고점"></div></div></div>
   <div data-pane="lc" data-v="img" hidden><img src="fig/fig04_lifecycle.png" alt="논문 그림 4: 14개 토픽의 1~59호 점유율 히트맵과 토픽별 최고점" loading="lazy"></div>
-  <figcaption>권호별 토픽 점유율(권호 내 논문별 정규화 토픽 가중치의 합에서 해당 토픽이 차지하는 비율)을 색의 농도로 나타냈다. 주황색 마름모는 각 토픽의 점유율이 최고점에 이른 권호이며, 점선은 초기·중기·후기의 경계(20호, 40호)이다. 셀 위에 커서를 두면 점유율과 출현·정점·소멸 권호가 표시된다.</figcaption></figure>
+  <figcaption>권호별 토픽 점유율(권호 내 논문별 정규화 토픽 가중치의 합에서 해당 토픽이 차지하는 비율)을 색의 농도로 나타냈다. 검은 점은 해당 토픽이 관측된 권호(관측점), 빨간 마름모는 점유율이 최고점에 이른 권호이며, 점선은 초기·중기·후기의 경계(20호, 40호)이다. 셀 위에 커서를 두면 점유율과 출현·정점·소멸 권호가 표시된다.</figcaption></figure>
   <figure style="margin-top:36px"><h3>시기별 토픽 집중도와 논문 내부 구성의 변화 <span class="tag">논문 그림 5</span></h3><img src="fig/fig05_concentration.png" alt="(A) 권호별 토픽 집중도, (B) 상위 1개 토픽 집중도와 상위 3개 토픽 다양성의 추이" loading="lazy"><figcaption>(A)는 권호별 토픽 집중도를, (B)는 논문 내부의 상위 1개 토픽 집중도와 상위 3개 토픽 다양성의 추이를 나타낸다. 음영으로 표시한 15~18호와 41~44호 구간에서 구조적 전환이 관찰된다.</figcaption></figure>
 </div></section>
 
@@ -240,12 +240,14 @@ function lifecycle(L){
   const z=L.z.map((r,k)=>r.map((v,i)=>{const m=L.meta[k];return v==null?((i+1>=m.birth&&i+1<=m.death)?0:null):v}));
   const cd=L.z.map((r,k)=>r.map((v,i)=>{const m=L.meta[k];return [L.issue_year[i+1]||L.issue_year[String(i+1)]||"",m.birth,m.peak,m.death,v==null?"0.5% 미만":(v*100).toFixed(1)+"%"]}));
   const cs=[[0,"#f1f5f9"],[.02,"#dbe7f3"],[.06,"#a9c8e6"],[.12,"#6fa0d2"],[.2,"#3f78b8"],[.35,"#235596"],[.6,"#143a6b"],[1,"#0a2240"]];
-  const pk={x:L.meta.map(m=>m.peak),y:L.order,type:"scatter",mode:"markers",name:"최고점",marker:{symbol:"diamond",size:12,color:"#e07b39",line:{color:"#ffffff",width:1.5}},
+  const ox=[],oy=[];L.z.forEach((r,k)=>r.forEach((v,i)=>{if(v!=null){ox.push(i+1);oy.push(L.order[k])}}));
+  const ob={x:ox,y:oy,type:"scatter",mode:"markers",name:"관측점",marker:{size:5,color:"#191f28",line:{color:"#ffffff",width:.8}},hoverinfo:"skip"};
+  const pk={x:L.meta.map(m=>m.peak),y:L.order,type:"scatter",mode:"markers",name:"최고점",marker:{symbol:"diamond",size:12,color:"#e04b3a",line:{color:"#191f28",width:1.2}},
     customdata:L.meta.map(m=>[m.peak,(m.max*100).toFixed(1)]),hovertemplate:"<b>%{y}</b><br>최고점: %{customdata[0]}호 (%{customdata[1]}%)<extra></extra>"};
   Plotly.newPlot("lcplot",[{type:"heatmap",x,y:L.order,z,customdata:cd,colorscale:cs,zmin:0,zmax:.8,xgap:1.5,ygap:3,hoverongaps:false,
     hovertemplate:"<b>%{y}</b><br>%{x}호 (%{customdata[0]}) · 점유율 %{customdata[4]}<br>출현 %{customdata[1]}호 · 정점 %{customdata[2]}호 · 소멸 %{customdata[3]}호<extra></extra>",
-    colorbar:{title:{text:"점유율",side:"right",font:{size:13}},tickformat:".0%",tickvals:[0,.2,.4,.6,.8],thickness:10,len:.6,y:.5,outlinewidth:0,tickfont:{size:12}}},pk],
-    {font:{...font,size:14},margin:{l:160,r:10,t:26,b:56},plot_bgcolor:"#ffffff",paper_bgcolor:"rgba(0,0,0,0)",showlegend:false,
+    colorbar:{title:{text:"점유율",side:"right",font:{size:13}},tickformat:".0%",tickvals:[0,.2,.4,.6,.8],thickness:10,len:.6,y:.5,outlinewidth:0,tickfont:{size:12}}},ob,pk],
+    {font:{...font,size:14},margin:{l:160,r:10,t:44,b:56},plot_bgcolor:"#ffffff",paper_bgcolor:"rgba(0,0,0,0)",showlegend:true,legend:{orientation:"h",x:0,y:1.07,yanchor:"bottom",font:{size:13}},
      xaxis:{title:{text:"권호",font:{size:14}},tickvals:[1,5,10,15,20,25,30,35,40,45,50,55,59],range:[.5,59.5],showgrid:false,zeroline:false,tickfont:{size:13}},
      yaxis:{type:"category",categoryorder:"array",categoryarray:L.order,tickfont:{size:14},showgrid:false,ticksuffix:"  "},
      shapes:[20.5,40.5].map(v=>({type:"line",x0:v,x1:v,yref:"paper",y0:0,y1:1,line:{color:"#191f28",width:1.2,dash:"dot"}})),
