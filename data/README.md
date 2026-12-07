@@ -28,6 +28,6 @@ All files derive from the final model run (`chunks_no_editorial_20260301_011310`
 
 - **Chunk**: the paragraph-level unit of analysis. `chunk_id` gives its order within the contribution.
 - **Primary topic**: the topic with the highest weight in a contribution.
-- **Leadership**: among contributions whose primary topic is a given topic, the share whose opening (first 10% of chunks) and closing (last 10%) both belong to that topic.
-- **Brokerage**: the number of times a topic ranks second or third in a contribution, divided by the number of times it ranks first.
+- **Leadership (주도성)**: among contributions whose primary topic is a given topic, the share whose opening (first 10% of chunks) and closing (last 10%) both belong to that topic.
+- **Brokerage (매개성)**: the number of times a topic ranks second or third in a contribution, divided by the number of times it ranks first.
 - **Periods**: early (issues 1–20), middle (21–40), late (41–59).

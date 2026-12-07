@@ -7,7 +7,7 @@ The contents of `data/`, `figures/`, `docs/` and `stopwords/` are licensed under
 Creative Commons Attribution 4.0 International License (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/
 
-© 2026 Sujin Kang (강수진)
+© 2026 Kang Sujin (강수진)
 
 이 저장소는 『안과밖: 영미문학연구』 수록 논문의 원문이나 문단 텍스트를 포함하지 않는다.
 서지 정보(제목, 저자, 권호)는 학술 인용 목적으로 수록하였다.

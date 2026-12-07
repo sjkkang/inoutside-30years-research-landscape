@@ -2,7 +2,7 @@
 
 Code, derived data, and figures for the BERTopic text analysis in
 
-> Sujin Yun and Sujin Kang, "Mapping Thirty Years of *In/Outside*: Editorial Practices and Research Trajectories, 1996–2025," *In/Outside: English Studies in Korea* 60 (2026): 43–94.
+> Youn Sujin and Kang Sujin, "Mapping Thirty Years of *In/Outside*: Editorial Practices and Research Trajectories, 1996–2025," *In/Outside: English Studies in Korea* 60 (2026): 43–94.
 > (윤수진·강수진, 「『안과밖: 영미문학연구』의 30년 연구 지형과 동향」, 『안과밖: 영미문학연구』 60호)
 
 **Website:** <https://sjkkang.github.io/inoutside-30years-research-landscape/>
@@ -20,30 +20,28 @@ The article traces the thirty-year trajectory of *In/Outside: English Studies in
 | Clustering | HDBSCAN |
 | Topic representation | c-TF-IDF over Kiwi-extracted Korean nouns with a curated stopword list (`stopwords/`) |
 | Topics | 14, named by the authors after reviewing their keywords |
-| Measures | Leadership, brokerage, HHI concentration, topic co-occurrence, hierarchical clustering (`src/05_b_analyze_topics_statistics.py`) |
+| Measures | Leadership (주도성), brokerage (매개성), HHI concentration, topic co-occurrence, hierarchical clustering (`src/05_b_analyze_topics_statistics.py`) |
 
-Leadership is the share of a topic's primary-topic articles whose opening and closing segments (the first and last 10% of paragraphs) both belong to that topic. Brokerage is the number of times a topic appears as an article's second or third topic, divided by the number of times it appears as the primary topic.
+Leadership (주도성) is the share of a topic's primary-topic articles whose opening and closing segments (the first and last 10% of paragraphs) both belong to that topic. Brokerage (매개성) is the number of times a topic appears as an article's second or third topic, divided by the number of times it appears as the primary topic.
 
 ### The 14 topics
 
-Labels are those used in the article; the English glosses are for orientation only.
-
-| Topic | Gloss | Chunks | Cluster |
-|---|---|---:|:---:|
-| 영문학·언어·교육 | English studies, language, education | 4,676 | 4 |
-| 페미니즘·젠더·사회 | Feminism, gender, society | 1,998 | 3 |
-| 맑스·근대성·자본 | Marx, modernity, capital | 1,945 | 4 |
-| 영화·미디어·기억 | Film, media, memory | 1,797 | 3 |
-| 영미시·시학·낭만주의 | Anglo-American poetry, poetics, Romanticism | 1,785 | 4 |
-| 인종·정체성·세계화 | Race, identity, globalisation | 1,759 | 3 |
-| 로맨스·가정·서사 | Romance, domesticity, narrative | 1,657 | 3 |
-| 동물·자연·인공 | Animals, nature, the artificial | 1,543 | 2 |
-| 문화·역사·대중 | Culture, history, the popular | 1,456 | 1 |
-| 주체·정동·철학 | Subject, affect, philosophy | 1,160 | 2 |
-| 제국·무역·탈식민 | Empire, trade, the postcolonial | 1,084 | 3 |
-| 폭력·정치·국가 | Violence, politics, the state | 1,065 | 2 |
-| 대학·인문학·교육 | The university, humanities, education | 1,005 | 1 |
-| 번역·출판·텍스트 | Translation, publishing, text | 590 | 1 |
+| Topic | Chunks | Cluster |
+|---|---:|:---:|
+| 영문학·언어·교육 | 4,676 | 4 |
+| 페미니즘·젠더·사회 | 1,998 | 3 |
+| 맑스·근대성·자본 | 1,945 | 4 |
+| 영화·미디어·기억 | 1,797 | 3 |
+| 영미시·시학·낭만주의 | 1,785 | 4 |
+| 인종·정체성·세계화 | 1,759 | 3 |
+| 로맨스·가정·서사 | 1,657 | 3 |
+| 동물·자연·인공 | 1,543 | 2 |
+| 문화·역사·대중 | 1,456 | 1 |
+| 주체·정동·철학 | 1,160 | 2 |
+| 제국·무역·탈식민 | 1,084 | 3 |
+| 폭력·정치·국가 | 1,065 | 2 |
+| 대학·인문학·교육 | 1,005 | 1 |
+| 번역·출판·텍스트 | 590 | 1 |
 
 ## Website
 

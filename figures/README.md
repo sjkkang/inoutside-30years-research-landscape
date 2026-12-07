@@ -2,22 +2,22 @@
 
 ## `paper/` – figures from the article
 
-| File | Article |
+| File | Caption in the article |
 |---|---|
-| `fig03_top_topics_by_period.png` | Figure 3. Leading topics by period |
-| `fig04_topic_lifecycle.png` | Figure 4. Topic lifecycles |
-| `fig05_concentration_trends.png` | Figure 5. Topic concentration by period and changes in within-article composition |
-| `fig06_topic_function_map.png` | Figure 6. Topic function map (leadership and brokerage) |
-| `fig07_early_corner_topic_network.jpg` | Figure 7. Early period (issues 1–20): primary topics by section and topic co-occurrence network |
-| `fig08_early_dendrogram.png` | Figure 8. Early period (issues 1–20): topic hierarchy dendrogram |
-| `fig09_middle_corner_topic_network.jpg` | Figure 9. Middle period (issues 21–40): primary topics by section and topic co-occurrence network |
-| `fig10_middle_dendrogram.png` | Figure 10. Middle period (issues 21–40): topic hierarchy dendrogram |
-| `fig11_topic_pair_change.png` | Figure 11. Change in co-occurrence frequency of major topic pairs by period |
-| `fig12_late_corner_topic_network.jpg` | Figure 12. Late period (issues 41–59): primary topics by section and topic co-occurrence network |
-| `fig13_late_dendrogram.png` | Figure 13. Late period (issues 41–59): topic hierarchy dendrogram |
-| `extra_dendrogram_overall.png` | Not in the article: topic hierarchy dendrogram for the whole period |
+| `fig03_top_topics_by_period.png` | [그림 3] 시기별 상위 토픽의 변화 |
+| `fig04_topic_lifecycle.png` | [그림 4] 토픽 생애주기 |
+| `fig05_concentration_trends.png` | [그림 5] 시기별 토픽 집중도와 논문 내부 구성의 변화 |
+| `fig06_topic_function_map.png` | [그림 6] 토픽 기능 지도 |
+| `fig07_early_corner_topic_network.jpg` | [그림 7] 초기(1~20호) 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크 |
+| `fig08_early_dendrogram.png` | [그림 8] 초기(1~20호) 토픽 위계 덴드로그램 |
+| `fig09_middle_corner_topic_network.jpg` | [그림 9] 중기(21~40호) 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크 |
+| `fig10_middle_dendrogram.png` | [그림 10] 중기(21~40호) 토픽 위계 덴드로그램 |
+| `fig11_topic_pair_change.png` | [그림 11] 주요 토픽 조합의 시기별 결합 빈도 변화 |
+| `fig12_late_corner_topic_network.jpg` | [그림 12] 후기(41~59호) 꼭지별 1순위 토픽 분포와 토픽 결합 네트워크 |
+| `fig13_late_dendrogram.png` | [그림 13] 후기(41~59호) 토픽 위계 덴드로그램 |
+| `extra_dendrogram_overall.png` | Not in the article: 전체 기간 토픽 위계 덴드로그램 |
 
-The printed article is in black and white; these are colour versions drawn from the same data. Figure captions above are English renderings of the Korean captions in the article.
+The printed article is in black and white; these are colour versions drawn from the same data.
 
 ## `site/` – website views
 
