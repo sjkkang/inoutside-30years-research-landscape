@@ -73,11 +73,11 @@ docs/                연구 사이트 (GitHub Pages)
 
 ## 6. 인용
 
-연구 내용을 인용할 때에는 논문을, 코드와 데이터를 사용할 때에는 이 저장소(Zenodo DOI)를 인용한다. `CITATION.cff`를 참조한다.
+연구 내용을 인용할 때에는 논문을, 코드와 데이터를 사용할 때에는 논문과 함께 이 저장소를 인용한다. `CITATION.cff`를 참조한다.
 
 ```
 윤수진·강수진. 「『안과밖: 영미문학연구』의 30년 연구 지형과 동향」. 『안과밖: 영미문학연구』 60 (2026): 43–94.
-강수진. inoutside-30years-research-landscape (v1.0.0) [Software and data]. Zenodo, 2026.
+강수진. inoutside-30years-research-landscape (v1.0.0) [Software and data]. GitHub, 2026. https://github.com/sjkkang/inoutside-30years-research-landscape
 ```
 
 ---
